@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38c8931328de4434db4158431bc049e4, type: 3}
+  m_Name: MoveSpeed_01
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeCard
+  cardId: move_speed_01
+  cardName: "\u8FC5\u6377\u6B65\u4F10"
+  description: "\u73A9\u5BB6\u79FB\u52A8\u901F\u5EA6\u63D0\u9AD8 1"
+  effectType: 2
+  effectValue: 1
+  maxStacks: 3
+  isUnique: 0
