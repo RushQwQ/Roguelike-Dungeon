@@ -34,7 +34,17 @@ public class WeaponData : ScriptableObject
     public float fireRate = 4f;
 
     [Header("弹丸配置")]
+    public int magazineSize = 12;
+
+    public float reloadTime = 1.5f;
+
     public int pelletCount = 1;
 
     public float spreadAngle = 0f;
+
+    [Tooltip("Seconds of continuous trigger hold required to reach spreadAngle.")]
+    public float spreadGrowthDuration = 0f;
+
+    [Tooltip("Additional enemies this projectile can pass through after its first hit.")]
+    public int penetrationCount = 0;
 }

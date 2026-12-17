@@ -14,10 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponId: smg
   weaponName: "\u51B2\u950B\u67AA"
-  description: "\u5C04\u901F\u6781\u5FEB\uFF0C\u4F46\u5355\u53D1\u4F24\u5BB3\u8F83\u4F4E\u3002"
+  description: "\u5C0F\u5F39\u5323\u3001\u6362\u5F39\u65F6\u95F4\u957F\uFF1B\u8FDE\u5C04\u4F1A\u5728 3 \u79D2\u540E\u5C06\u6563\u5E03\u63D0\u5347\u5230 8\u00B0\uFF0C\u9002\u5408\u8FD1\u8DDD\u79BB\u70B9\u5C04\u3002"
   weaponType: 1
   bulletPrefab: {fileID: 7184151799547436650, guid: ba1b16c67a434d2459174524c9941a06, type: 3}
   damage: 5
-  fireRate: 10
+  fireRate: 8
+  magazineSize: 25
+  reloadTime: 2.5
+  spreadGrowthDuration: 3
+  penetrationCount: 0
   pelletCount: 1
-  spreadAngle: 0
+  spreadAngle: 8

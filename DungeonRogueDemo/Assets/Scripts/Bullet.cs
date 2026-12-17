@@ -1,4 +1,4 @@
-
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -7,45 +7,54 @@ public class Bullet : MonoBehaviour
     public float speed = 20f;
     public float damage = 10f;
     public float lifeTime = 3f;
+    public int penetrationCount;
 
     private Rigidbody rb;
+    private Collider bulletCollider;
+    private readonly HashSet<EnemyHealth> hitEnemies = new HashSet<EnemyHealth>();
 
-    // 防止一颗子弹重复造成伤害
-    private bool hasHit = false;
-
-    void Awake()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        bulletCollider = GetComponent<Collider>();
     }
 
-    void Start()
+    private void Start()
     {
         rb.linearVelocity = transform.forward * speed;
-
         Destroy(gameObject, lifeTime);
     }
 
-    void OnCollisionEnter(Collision collision)
+    private void OnCollisionEnter(Collision collision)
     {
-        // 已经命中过，就不再处理后续碰撞
-        if (hasHit)
-        {
-            return;
-        }
-
-        // 必须在造成伤害之前锁定
-        hasHit = true;
-
-        // 从碰撞物体及其父物体中寻找敌人血量组件
-        EnemyHealth enemyHealth =
-            collision.collider.GetComponentInParent<EnemyHealth>();
-
+        EnemyHealth enemyHealth = collision.collider.GetComponentInParent<EnemyHealth>();
         if (enemyHealth != null)
         {
+            if (!hitEnemies.Add(enemyHealth))
+                return;
+
             enemyHealth.TakeDamage(damage);
+            if (penetrationCount > 0)
+            {
+                penetrationCount--;
+                IgnoreEnemyColliders(enemyHealth);
+                return;
+            }
         }
 
-        // 无论撞到敌人还是其他物体，都销毁子弹
         Destroy(gameObject);
+    }
+
+    private void IgnoreEnemyColliders(EnemyHealth enemyHealth)
+    {
+        if (bulletCollider == null)
+            return;
+
+        Collider[] enemyColliders = enemyHealth.GetComponentsInChildren<Collider>();
+        foreach (Collider enemyCollider in enemyColliders)
+        {
+            if (enemyCollider != null)
+                Physics.IgnoreCollision(bulletCollider, enemyCollider);
+        }
     }
 }

@@ -14,10 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponId: energy_rifle
   weaponName: "\u80FD\u91CF\u6B65\u67AA"
-  description: "\u5355\u53D1\u4F24\u5BB3\u9AD8\uFF0C\u5C04\u901F\u8F83\u6162\uFF0C\u9002\u5408\u7CBE\u51C6\u6253\u51FB\u3002"
+  description: "30 \u70B9\u5355\u53D1\u4F24\u5BB3\uFF0C\u6BCF\u53D1\u53EF\u7A7F\u900F\u81F3\u591A 2 \u540D\u654C\u4EBA\uFF0C\u9002\u5408\u4E2D\u8FDC\u8DDD\u79BB\u7CBE\u51C6\u6253\u51FB\u4E0E\u76F4\u7EBF\u591A\u76EE\u6807\u3002"
   weaponType: 3
   bulletPrefab: {fileID: 7184151799547436650, guid: ba1b16c67a434d2459174524c9941a06, type: 3}
   damage: 30
   fireRate: 1.5
+  magazineSize: 20
+  reloadTime: 1.6
+  spreadGrowthDuration: 0
+  penetrationCount: 1
   pelletCount: 1
   spreadAngle: 0
