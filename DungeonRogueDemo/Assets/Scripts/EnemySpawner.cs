@@ -23,8 +23,14 @@ public class EnemySpawner : MonoBehaviour
     [Range(0f, 1f)]
     public float eliteSpawnChance = 0f;
 
-    private bool shouldSpawnEliteThisWave = false;
-    private bool hasSpawnedEliteThisWave = false;
+    [Min(1)]
+    public int maxAliveAtOnce = 12;
+
+    public int PlannedEliteCount { get; private set; }
+    public float SpawnedHealthTotal { get; private set; }
+
+    private int spawnedEliteCount;
+    private float waveHealthMultiplier = 1f;
 
     [Header("生成设置")]
     public int spawnCount = 5;
@@ -62,39 +68,51 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    // 根据当前波次配置精英敌人出现概率
-    public void ConfigureEliteSpawnForWave(int wave)
+    public void ConfigureEliteSpawnForWave(int wave, float healthMultiplier)
     {
-        hasSpawnedEliteThisWave = false;
-        shouldSpawnEliteThisWave = false;
+        waveHealthMultiplier = Mathf.Max(0f, healthMultiplier);
+        PlannedEliteCount = 0;
+        spawnedEliteCount = 0;
+        SpawnedHealthTotal = 0f;
 
-        if (eliteEnemyPrefab == null)
+        if (eliteEnemyPrefab == null || wave < 4)
         {
-            Debug.LogWarning("没有设置 Elite Enemy Prefab，本波不会生成精英敌人！");
+            eliteSpawnChance = 0f;
             return;
         }
 
-        if (wave <= 1)
-            eliteSpawnChance = 0f;
-        else if (wave == 2)
-            eliteSpawnChance = 0.20f;
-        else if (wave == 3)
-            eliteSpawnChance = 0.35f;
-        else if (wave == 4)
-            eliteSpawnChance = 0.50f;
-        else if (wave == 5)
-            eliteSpawnChance = 0.65f;
-        else
-            eliteSpawnChance = 0.75f;
+        eliteSpawnChance = 0.75f / (1f + Mathf.Exp(-(wave - 4f) / 1.2f));
+        int eliteLimit = wave >= 8 ? 2 : 1;
+        for (int i = 0; i < eliteLimit; i++)
+        {
+            if (UnityEngine.Random.value < eliteSpawnChance)
+                PlannedEliteCount++;
+        }
+    }
 
-        shouldSpawnEliteThisWave =
-            UnityEngine.Random.value < eliteSpawnChance;
+    public float EstimateWaveSupplyHp(int totalEnemyCount)
+    {
+        float regularHp = GetPrefabEnemyHp(enemyPrefab);
+        float eliteHp = GetPrefabEnemyHp(eliteEnemyPrefab);
+        int eliteCount = Mathf.Min(PlannedEliteCount, totalEnemyCount);
+        return ((totalEnemyCount - eliteCount) * regularHp + eliteCount * eliteHp) * waveHealthMultiplier;
+    }
 
-        Debug.Log(
-            "第 " + wave + " 波精英出现概率：" +
-            (eliteSpawnChance * 100f) + "%，本波是否生成精英：" +
-            (shouldSpawnEliteThisWave ? "是" : "否")
-        );
+    private float GetPrefabEnemyHp(GameObject prefab)
+    {
+        if (prefab == null) return 0f;
+        EnemyHealth health = prefab.GetComponent<EnemyHealth>();
+        return health != null ? health.maxHealth : 0f;
+    }
+
+    private int GetAliveSpawnedEnemyCount()
+    {
+        int alive = 0;
+        foreach (GameObject enemy in spawnedEnemies)
+        {
+            if (enemy != null) alive++;
+        }
+        return alive;
     }
 
     public void SpawnEnemies()
@@ -208,6 +226,9 @@ public class EnemySpawner : MonoBehaviour
                    spawnedEnemies.Count < targetCount &&
                    availablePositions.Count > 0)
             {
+                while (GetAliveSpawnedEnemyCount() >= Mathf.Max(1, maxAliveAtOnce))
+                    yield return null;
+
                 if (TrySpawnOne())
                 {
                     batchSuccessCount++;
@@ -258,22 +279,12 @@ public class EnemySpawner : MonoBehaviour
             availablePositions.Count
         );
 
-        Vector3 spawnPosition =
-            availablePositions[randomIndex];
-
+        Vector3 spawnPosition = availablePositions[randomIndex];
         availablePositions.RemoveAt(randomIndex);
 
-        spawnPosition.y = spawnHeight;
-
-        if (!IsSpawnPositionSafe(spawnPosition))
-            return false;
-
         GameObject selectedPrefab = enemyPrefab;
-
-        // 本波抽中精英时，第一个成功生成的位置优先生成精英
-        if (shouldSpawnEliteThisWave &&
-            !hasSpawnedEliteThisWave &&
-            eliteEnemyPrefab != null)
+        bool spawnElite = spawnedEliteCount < PlannedEliteCount && eliteEnemyPrefab != null;
+        if (spawnElite)
         {
             selectedPrefab = eliteEnemyPrefab;
         }
@@ -283,11 +294,29 @@ public class EnemySpawner : MonoBehaviour
             selectedPrefab = rangedEnemyPrefab;
         }
 
+        float normalBottomOffset = GetPrefabCapsuleBottomOffset(enemyPrefab);
+        float selectedBottomOffset = GetPrefabCapsuleBottomOffset(selectedPrefab);
+        float groundY = spawnHeight + normalBottomOffset;
+        spawnPosition.y = groundY - selectedBottomOffset;
+
+        if (!IsSpawnPositionSafe(spawnPosition, groundY, selectedPrefab))
+            return false;
+
+        if (spawnElite)
+            spawnedEliteCount++;
+
         GameObject enemy = Instantiate(
             selectedPrefab,
             spawnPosition,
             Quaternion.identity
         );
+
+        EnemyHealth spawnedHealth = enemy.GetComponent<EnemyHealth>();
+        if (spawnedHealth != null)
+        {
+            spawnedHealth.maxHealth *= waveHealthMultiplier;
+            SpawnedHealthTotal += spawnedHealth.maxHealth;
+        }
 
         EnemyMovement movement = enemy.GetComponent<EnemyMovement>();
 
@@ -343,13 +372,6 @@ public class EnemySpawner : MonoBehaviour
             eliteFanAttack.bulletPrefab = rangedBulletPrefab;
         }
 
-        // 只有真正生成精英 Prefab 后才标记
-        if (selectedPrefab == eliteEnemyPrefab)
-        {
-            hasSpawnedEliteThisWave = true;
-            Debug.Log("精英敌人已生成！");
-        }
-
         spawnedEnemies.Add(enemy);
 
         // 精英与普通敌人共用同一个生成事件，计数方式不变
@@ -358,23 +380,52 @@ public class EnemySpawner : MonoBehaviour
         return true;
     }
 
-    private bool IsSpawnPositionSafe(Vector3 position)
+    private float GetPrefabCapsuleBottomOffset(GameObject prefab)
     {
-        Vector3 bottom = position +
-            Vector3.up * checkBottom;
+        if (prefab == null)
+            return -1f;
 
-        Vector3 top = position +
-            Vector3.up * checkTop;
+        CapsuleCollider capsule = prefab.GetComponent<CapsuleCollider>();
+        if (capsule == null || capsule.direction != 1)
+            return -1f;
 
-        bool hasOverlap = Physics.CheckCapsule(
-            bottom,
-            top,
-            checkRadius,
+        float verticalScale = Mathf.Abs(prefab.transform.lossyScale.y);
+        return (capsule.center.y - capsule.height * 0.5f) * verticalScale;
+    }
+
+    private bool IsSpawnPositionSafe(Vector3 rootPosition, float groundY, GameObject prefab)
+    {
+        CapsuleCollider capsule = prefab != null ? prefab.GetComponent<CapsuleCollider>() : null;
+        if (capsule == null || capsule.direction != 1)
+        {
+            Vector3 bottom = rootPosition + Vector3.up * checkBottom;
+            Vector3 top = rootPosition + Vector3.up * checkTop;
+            return !Physics.CheckCapsule(
+                bottom,
+                top,
+                checkRadius,
+                Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Ignore);
+        }
+
+        Vector3 scale = prefab.transform.lossyScale;
+        float verticalScale = Mathf.Abs(scale.y);
+        float horizontalScale = Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
+        float height = capsule.height * verticalScale;
+        float radius = Mathf.Min(capsule.radius * horizontalScale, checkRadius * horizontalScale);
+        radius = Mathf.Max(0.05f, radius);
+
+        Vector3 bottomCenter = new Vector3(rootPosition.x, groundY + radius + 0.05f, rootPosition.z);
+        Vector3 topCenter = new Vector3(rootPosition.x, groundY + height - radius - 0.05f, rootPosition.z);
+        if (topCenter.y < bottomCenter.y)
+            topCenter = bottomCenter;
+
+        return !Physics.CheckCapsule(
+            bottomCenter,
+            topCenter,
+            radius,
             Physics.DefaultRaycastLayers,
-            QueryTriggerInteraction.Ignore
-        );
-
-        return !hasOverlap;
+            QueryTriggerInteraction.Ignore);
     }
 
     public void ClearEnemies()
@@ -399,8 +450,10 @@ public class EnemySpawner : MonoBehaviour
         hasSpawned = false;
         isSpawning = false;
 
-        shouldSpawnEliteThisWave = false;
-        hasSpawnedEliteThisWave = false;
+        PlannedEliteCount = 0;
+        spawnedEliteCount = 0;
+        SpawnedHealthTotal = 0f;
+        waveHealthMultiplier = 1f;
     }
 
     [ContextMenu("测试生成敌人")]

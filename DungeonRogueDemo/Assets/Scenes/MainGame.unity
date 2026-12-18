@@ -3219,6 +3219,7 @@ MonoBehaviour:
   spawnOnStart: 0
   batchSize: 2
   batchInterval: 2
+  maxAliveAtOnce: 12
   checkRadius: 0.45
   checkBottom: 0.45
   checkTop: 1.55
@@ -7852,6 +7853,7 @@ MonoBehaviour:
   currentWave: 1
   baseEnemyCount: 5
   additionalEnemiesPerWave: 3
+  enemyHealthGrowthPerWave: 0.12
   plannedEnemyCount: 0
   spawnedEnemyCount: 0
   aliveEnemyCount: 0

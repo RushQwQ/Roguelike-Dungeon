@@ -27,6 +27,21 @@ public class PlayerFire : MonoBehaviour
     public int MagazineSize => currentWeapon != null ? Mathf.Max(1, currentWeapon.magazineSize) : 0;
     public bool IsReloading => isReloading;
 
+    public float EstimatedSustainedDps
+    {
+        get
+        {
+            if (currentWeapon == null || fireRate <= 0f)
+                return 0f;
+
+            int magazine = Mathf.Max(1, currentWeapon.magazineSize);
+            int pellets = Mathf.Max(1, currentWeapon.pelletCount);
+            float cycleSeconds = (magazine - 1f) / fireRate + Mathf.Max(0f, currentWeapon.reloadTime);
+            float magazineDamage = (currentWeapon.damage + bonusBulletDamage) * pellets * magazine;
+            return cycleSeconds > 0f ? magazineDamage / cycleSeconds : 0f;
+        }
+    }
+
     private void Update()
     {
         bool fireInputHeld = Input.GetMouseButton(0);
