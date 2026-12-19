@@ -7851,9 +7851,11 @@ MonoBehaviour:
   upgradeUI: {fileID: 1837406441}
   dungeonPointGenerator: {fileID: 1531557777}
   currentWave: 1
-  baseEnemyCount: 5
+  baseEnemyCount: 4
+  earlyAdditionalEnemiesPerWave: 2
+  earlyGrowthThroughWave: 6
   additionalEnemiesPerWave: 3
-  enemyHealthGrowthPerWave: 0.12
+  enemyHealthGrowthPerWave: 0.08
   plannedEnemyCount: 0
   spawnedEnemyCount: 0
   aliveEnemyCount: 0

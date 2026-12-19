@@ -13,9 +13,11 @@ public class WaveManager : MonoBehaviour
 
     [Header("Wave Settings")]
     public int currentWave = 1;
-    public int baseEnemyCount = 5;
+    public int baseEnemyCount = 4;
+    public int earlyAdditionalEnemiesPerWave = 2;
+    public int earlyGrowthThroughWave = 6;
     public int additionalEnemiesPerWave = 3;
-    public float enemyHealthGrowthPerWave = 0.12f;
+    public float enemyHealthGrowthPerWave = 0.08f;
 
     [Header("Runtime Data")]
     public int plannedEnemyCount;
@@ -66,7 +68,9 @@ public class WaveManager : MonoBehaviour
             playerHealth = enemySpawner.player.GetComponent<PlayerHealth>();
 
         EnsureRunStarted();
-        plannedEnemyCount = baseEnemyCount + (currentWave - 1) * additionalEnemiesPerWave;
+        int earlySteps = Mathf.Min(Mathf.Max(0, currentWave - 1), Mathf.Max(0, earlyGrowthThroughWave - 1));
+        int lateSteps = Mathf.Max(0, currentWave - earlyGrowthThroughWave);
+        plannedEnemyCount = baseEnemyCount + earlySteps * earlyAdditionalEnemiesPerWave + lateSteps * additionalEnemiesPerWave;
         spawnedEnemyCount = 0;
         aliveEnemyCount = 0;
         isWaveActive = true;
