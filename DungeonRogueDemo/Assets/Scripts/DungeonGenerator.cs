@@ -19,10 +19,10 @@ public class DungeonGenerator : MonoBehaviour
 
     [Header("细胞自动机参数")]
     [Range(0f, 1f)]
-    public float initialWallChance = 0.45f;
+    public float initialWallChance = 0.40f;
 
     [Range(1, 10)]
-    public int smoothingIterations = 5;
+    public int smoothingIterations = 4;
 
     [Range(1, 8)]
     public int wallThreshold = 5;

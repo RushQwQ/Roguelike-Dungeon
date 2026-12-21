@@ -4781,8 +4781,8 @@ MonoBehaviour:
   width: 51
   height: 51
   cellSize: 2
-  initialWallChance: 0.45
-  smoothingIterations: 3
+  initialWallChance: 0.4
+  smoothingIterations: 4
   wallThreshold: 5
 --- !u!4 &1510094551
 Transform:
