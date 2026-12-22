@@ -17,5 +17,5 @@ MonoBehaviour:
   description: "\u7ACB\u5373\u6062\u590D 30 \u70B9\u751F\u547D\u503C"
   effectType: 4
   effectValue: 30
-  maxStacks: 3
+  maxStacks: 0
   isUnique: 0

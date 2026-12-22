@@ -19,7 +19,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 7184151799547436650, guid: ba1b16c67a434d2459174524c9941a06, type: 3}
   damage: 5
   fireRate: 8
-  magazineSize: 25
+  magazineSize: 35
   reloadTime: 2.5
   spreadGrowthDuration: 3
   penetrationCount: 0

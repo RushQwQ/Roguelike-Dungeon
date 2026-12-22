@@ -46,7 +46,7 @@ public class UpgradeManager : MonoBehaviour
             }
 
             // 已达到最大层数，不再进入候选池
-            if (currentStacks >= card.maxStacks)
+            if (card.maxStacks > 0 && currentStacks >= card.maxStacks)
                 continue;
 
             // 已获得的唯一卡，不再进入候选池
@@ -101,7 +101,7 @@ public class UpgradeManager : MonoBehaviour
             currentStacks = cardStacks[card.cardId];
         }
 
-        if (currentStacks >= card.maxStacks)
+        if (card.maxStacks > 0 && currentStacks >= card.maxStacks)
         {
             Debug.LogWarning("该强化卡已经达到最大叠加层数！");
             return;
@@ -166,6 +166,20 @@ public class UpgradeManager : MonoBehaviour
                 playerFire.fireRate += card.effectValue;
 
                 Debug.Log("射击速度增加：" + card.effectValue);
+                return true;
+
+            case UpgradeEffectType.MagazineCapacity:
+            case UpgradeEffectType.ReloadSpeed:
+                if (playerFire == null)
+                {
+                    Debug.LogError("没有设置 PlayerFire 引用！");
+                    return false;
+                }
+
+                if (card.effectType == UpgradeEffectType.MagazineCapacity)
+                    playerFire.AddMagazineCapacityBonus(card.effectValue);
+                else
+                    playerFire.AddReloadSpeedBonus(card.effectValue);
                 return true;
 
             case UpgradeEffectType.MoveSpeed:

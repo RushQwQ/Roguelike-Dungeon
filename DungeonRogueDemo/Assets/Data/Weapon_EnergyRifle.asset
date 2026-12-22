@@ -19,8 +19,8 @@ MonoBehaviour:
   bulletPrefab: {fileID: 7184151799547436650, guid: ba1b16c67a434d2459174524c9941a06, type: 3}
   damage: 30
   fireRate: 1.5
-  magazineSize: 20
-  reloadTime: 1.6
+  magazineSize: 10
+  reloadTime: 2
   spreadGrowthDuration: 0
   penetrationCount: 1
   pelletCount: 1

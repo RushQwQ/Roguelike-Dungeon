@@ -17,5 +17,5 @@ MonoBehaviour:
   description: "\u5B50\u5F39\u4F24\u5BB3\u63D0\u9AD8 5 \u70B9"
   effectType: 0
   effectValue: 5
-  maxStacks: 3
+  maxStacks: 0
   isUnique: 0

@@ -23,8 +23,26 @@ public class PlayerFire : MonoBehaviour
     private float reloadFinishTime;
     private float continuousFireStartTime = -1f;
 
+    private float magazineCapacityBonus;
+    private float reloadSpeedBonus;
+
     public int CurrentAmmo => currentAmmo;
-    public int MagazineSize => currentWeapon != null ? Mathf.Max(1, currentWeapon.magazineSize) : 0;
+    public int MagazineSize => currentWeapon != null
+        ? Mathf.Max(1, Mathf.FloorToInt(currentWeapon.magazineSize * (1f + magazineCapacityBonus) + 0.5f))
+        : 0;
+    public float ReloadDuration => currentWeapon != null
+        ? Mathf.Max(0f, currentWeapon.reloadTime) / (1f + reloadSpeedBonus)
+        : 0f;
+
+    public void AddMagazineCapacityBonus(float amount)
+    {
+        magazineCapacityBonus += Mathf.Max(0f, amount);
+    }
+
+    public void AddReloadSpeedBonus(float amount)
+    {
+        reloadSpeedBonus += Mathf.Max(0f, amount);
+    }
     public bool IsReloading => isReloading;
 
     public float EstimatedSustainedDps
@@ -34,9 +52,9 @@ public class PlayerFire : MonoBehaviour
             if (currentWeapon == null || fireRate <= 0f)
                 return 0f;
 
-            int magazine = Mathf.Max(1, currentWeapon.magazineSize);
+            int magazine = MagazineSize;
             int pellets = Mathf.Max(1, currentWeapon.pelletCount);
-            float cycleSeconds = (magazine - 1f) / fireRate + Mathf.Max(0f, currentWeapon.reloadTime);
+            float cycleSeconds = (magazine - 1f) / fireRate + ReloadDuration;
             float magazineDamage = (currentWeapon.damage + bonusBulletDamage) * pellets * magazine;
             return cycleSeconds > 0f ? magazineDamage / cycleSeconds : 0f;
         }
@@ -113,7 +131,7 @@ public class PlayerFire : MonoBehaviour
             return;
 
         isReloading = true;
-        reloadFinishTime = Time.time + Mathf.Max(0f, currentWeapon.reloadTime);
+        reloadFinishTime = Time.time + ReloadDuration;
     }
 
     private bool Shoot()

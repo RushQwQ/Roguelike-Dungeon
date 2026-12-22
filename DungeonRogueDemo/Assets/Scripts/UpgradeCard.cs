@@ -8,7 +8,9 @@ public enum UpgradeEffectType
     FireRate,       // 射击速度
     MoveSpeed,      // 玩家移动速度
     MaxHealth,      // 最大生命值
-    Heal            // 恢复生命值
+    Heal,           // 恢复生命值
+    MagazineCapacity,
+    ReloadSpeed
 }
 
 // 强化卡数据
@@ -29,6 +31,7 @@ public class UpgradeCard : ScriptableObject
     public float effectValue;
 
     [Header("叠加规则")]
+    [Tooltip("0 or less means unlimited stacks.")]
     public int maxStacks = 3;
     public bool isUnique = false;
 }
