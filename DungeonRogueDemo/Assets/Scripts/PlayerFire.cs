@@ -25,6 +25,7 @@ public class PlayerFire : MonoBehaviour
 
     private float magazineCapacityBonus;
     private float reloadSpeedBonus;
+    private int bulletPenetrationBonus;
 
     public int CurrentAmmo => currentAmmo;
     public int MagazineSize => currentWeapon != null
@@ -42,6 +43,11 @@ public class PlayerFire : MonoBehaviour
     public void AddReloadSpeedBonus(float amount)
     {
         reloadSpeedBonus += Mathf.Max(0f, amount);
+    }
+
+    public void AddBulletPenetration(int amount)
+    {
+        bulletPenetrationBonus = Mathf.Clamp(bulletPenetrationBonus + Mathf.Max(0, amount), 0, 3);
     }
     public bool IsReloading => isReloading;
 
@@ -168,9 +174,10 @@ public class PlayerFire : MonoBehaviour
             if (bullet != null)
             {
                 bullet.damage = damage;
-                bullet.penetrationCount = currentWeapon != null
+                int weaponPenetration = currentWeapon != null
                     ? Mathf.Max(0, currentWeapon.penetrationCount)
                     : 0;
+                bullet.penetrationCount = weaponPenetration + bulletPenetrationBonus;
             }
             else Debug.LogError("Bullet prefab has no Bullet component.");
         }

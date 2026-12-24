@@ -10,13 +10,16 @@ public class Bullet : MonoBehaviour
     public int penetrationCount;
 
     private Rigidbody rb;
-    private Collider bulletCollider;
+    private bool hasPenetrated;
+    private bool spent;
     private readonly HashSet<EnemyHealth> hitEnemies = new HashSet<EnemyHealth>();
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        bulletCollider = GetComponent<Collider>();
+        // 命中由触发事件处理，避免物理碰撞改变飞行方向。
+        foreach (Collider bulletCollider in GetComponentsInChildren<Collider>())
+            bulletCollider.isTrigger = true;
     }
 
     private void Start()
@@ -25,9 +28,12 @@ public class Bullet : MonoBehaviour
         Destroy(gameObject, lifeTime);
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        EnemyHealth enemyHealth = collision.collider.GetComponentInParent<EnemyHealth>();
+        if (spent)
+            return;
+
+        EnemyHealth enemyHealth = other.GetComponentInParent<EnemyHealth>();
         if (enemyHealth != null)
         {
             if (!hitEnemies.Add(enemyHealth))
@@ -36,25 +42,21 @@ public class Bullet : MonoBehaviour
             enemyHealth.TakeDamage(damage);
             if (penetrationCount > 0)
             {
+                if (!hasPenetrated)
+                {
+                    damage *= 0.5f;
+                    hasPenetrated = true;
+                }
                 penetrationCount--;
-                IgnoreEnemyColliders(enemyHealth);
                 return;
             }
         }
 
-        Destroy(gameObject);
-    }
-
-    private void IgnoreEnemyColliders(EnemyHealth enemyHealth)
-    {
-        if (bulletCollider == null)
-            return;
-
-        Collider[] enemyColliders = enemyHealth.GetComponentsInChildren<Collider>();
-        foreach (Collider enemyCollider in enemyColliders)
+        // 普通触发区域不阻挡子弹，墙壁等实体仍会使其消失。
+        if (enemyHealth != null || !other.isTrigger)
         {
-            if (enemyCollider != null)
-                Physics.IgnoreCollision(bulletCollider, enemyCollider);
+            spent = true;
+            Destroy(gameObject);
         }
     }
 }

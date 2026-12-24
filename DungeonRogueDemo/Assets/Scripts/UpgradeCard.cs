@@ -10,7 +10,8 @@ public enum UpgradeEffectType
     MaxHealth,      // 最大生命值
     Heal,           // 恢复生命值
     MagazineCapacity,
-    ReloadSpeed
+    ReloadSpeed,
+    BulletPenetration
 }
 
 // 强化卡数据

@@ -1444,6 +1444,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
   allUpgradeCards:
+  - {fileID: 11400000, guid: d0bc22944dc348fc84abe97e710d673c, type: 2}
   - {fileID: 11400000, guid: 02c420e3f63c427fafdb781b4f8d9efb, type: 2}
   - {fileID: 11400000, guid: 0d00648770b643c4be406e91c84c8fce, type: 2}
   - {fileID: 11400000, guid: 9fdc77f9a1e4c87409a5bf4c5e3e0dd0, type: 2}
@@ -3492,7 +3493,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 24/30
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e3ec0cdcd402abc479631ed3998f2298, type: 2}
   m_sharedMaterial: {fileID: 8555559174218326559, guid: e3ec0cdcd402abc479631ed3998f2298, type: 2}

@@ -170,6 +170,7 @@ public class UpgradeManager : MonoBehaviour
 
             case UpgradeEffectType.MagazineCapacity:
             case UpgradeEffectType.ReloadSpeed:
+            case UpgradeEffectType.BulletPenetration:
                 if (playerFire == null)
                 {
                     Debug.LogError("没有设置 PlayerFire 引用！");
@@ -178,8 +179,10 @@ public class UpgradeManager : MonoBehaviour
 
                 if (card.effectType == UpgradeEffectType.MagazineCapacity)
                     playerFire.AddMagazineCapacityBonus(card.effectValue);
-                else
+                else if (card.effectType == UpgradeEffectType.ReloadSpeed)
                     playerFire.AddReloadSpeedBonus(card.effectValue);
+                else
+                    playerFire.AddBulletPenetration(Mathf.RoundToInt(card.effectValue));
                 return true;
 
             case UpgradeEffectType.MoveSpeed:
