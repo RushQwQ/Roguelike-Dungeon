@@ -57,6 +57,7 @@ public class EnemySpawner : MonoBehaviour
     public event Action OnSpawningFinished;
 
     public int SpawnedEnemyCount => spawnedEnemies.Count;
+    public IReadOnlyList<GameObject> SpawnedEnemies => spawnedEnemies;
     public bool HasSpawned => hasSpawned;
     public bool IsSpawning => isSpawning;
 

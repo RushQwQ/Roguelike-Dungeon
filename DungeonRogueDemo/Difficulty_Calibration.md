@@ -23,7 +23,7 @@
 
 注意：给定公式在第 10 波算出 `30 × (1 + 0.12 × 9) = 62.4 HP`，不是约 57 HP；本实现遵从公式中的 12%。若目标必须是 57 HP，对应每波线性增幅应为 10%。
 
-基准 CSV：`Difficulty_Curve_Baseline.csv`。游戏实际运行后还会将逐波记录写入 `Application.persistentDataPath/wave_difficulty_runs.csv`。
+基准 CSV：`Difficulty_Curve_Baseline.csv`。游戏实际运行后还会将逐波记录写入 `DungeonRogueDemo/wave_difficulty_runs.csv`。
 
 ![前 10 波供给曲线与四把枪的基础输出曲线](Difficulty_Curve_Baseline.svg)
 

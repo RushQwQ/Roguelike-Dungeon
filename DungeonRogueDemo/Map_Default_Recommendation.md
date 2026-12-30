@@ -8,4 +8,4 @@
 
 同为 0.40、CA 4，r=5 的平均耗时更短，但修复前连通率为 99%，平均采样点为 239.65；r=3 的连通率为 95%，平均采样点为 653.37。100% 为本次 100 张样本的观察值，不能保证所有随机种子都连通。
 
-原始汇总见 Unity 的 `Application.persistentDataPath/DungeonParameterScan_Summary.csv`。填充率 0.50 在本次九组中的修复前连通率范围为 0%–63%，其中 CA 2、r=5 为 0%。
+原始汇总见 Unity 的 `DungeonRogueDemo/DungeonParameterScan_Summary.csv`。填充率 0.50 在本次九组中的修复前连通率范围为 0%–63%，其中 CA 2、r=5 为 0%。

@@ -251,11 +251,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 262924055}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 160, y: -30}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 24, y: 59}
   m_SizeDelta: {x: 260, y: 30}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &72619816
 GameObject:
   m_ObjectHideFlags: 0
@@ -1185,6 +1185,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 257124661}
   m_CullTransparentMesh: 1
+--- !u!114 &910000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 262924050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d95c32c214f482ea35eabdf5cb18e6e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::MinimapUI
+  connectivity: {fileID: 1527801836}
+  enemySpawner: {fileID: 788938881}
+  dungeonPoints: {fileID: 1531557777}
+  player: {fileID: 623113820}
+  mapSize: 240
+  margin: {x: 24, y: 24}
+  playerDotSize: 11
+  enemyDotSize: 7
+  portalMarkerSize: 10
+  wallColor: {r: 0.12, g: 0.16, b: 0.21, a: 1}
+  floorColor: {r: 0.35, g: 0.42, b: 0.48, a: 1}
+  playerColor: {r: 0.2, g: 0.65, b: 1, a: 1}
+  enemyColor: {r: 1, g: 0.22, b: 0.2, a: 1}
+  portalColor: {r: 1, g: 0.85, b: 0.1, a: 1}
 --- !u!1 &262924050
 GameObject:
   m_ObjectHideFlags: 0
@@ -1201,6 +1227,7 @@ GameObject:
   - component: {fileID: 262924056}
   - component: {fileID: 262924057}
   - component: {fileID: 910000005}
+  - component: {fileID: 910000010}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -7273,11 +7300,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 262924055}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 160, y: -115}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 24, y: 95}
   m_SizeDelta: {x: 260, y: 30}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &1663307948
 GameObject:
   m_ObjectHideFlags: 0
@@ -8315,11 +8342,11 @@ RectTransform:
   - {fileID: 767277898}
   m_Father: {fileID: 262924055}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 160, y: -60}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 24, y: 30}
   m_SizeDelta: {x: 260, y: 25}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &1960435242
 GameObject:
   m_ObjectHideFlags: 0

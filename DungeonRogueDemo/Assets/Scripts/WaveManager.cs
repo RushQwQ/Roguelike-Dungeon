@@ -105,7 +105,7 @@ public class WaveManager : MonoBehaviour
 
         runId = DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)
             + "_" + Guid.NewGuid().ToString("N").Substring(0, 8);
-        metricsPath = Path.Combine(Application.persistentDataPath, "wave_difficulty_runs.csv");
+        metricsPath = TestDataPaths.GetFilePath("wave_difficulty_runs.csv");
         deathRecorded = false;
     }
 

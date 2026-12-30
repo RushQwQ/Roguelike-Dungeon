@@ -607,18 +607,8 @@ public class DungeonBenchmark : MonoBehaviour
             "=========================================="
         );
 
-        string directory =
-            Application.persistentDataPath;
-
-        string detailPath = Path.Combine(
-            directory,
-            "DungeonParameterScan_Detail.csv"
-        );
-
-        string summaryPath = Path.Combine(
-            directory,
-            "DungeonParameterScan_Summary.csv"
-        );
+        string detailPath = TestDataPaths.GetFilePath("DungeonParameterScan_Detail.csv");
+        string summaryPath = TestDataPaths.GetFilePath("DungeonParameterScan_Summary.csv");
 
         File.WriteAllText(
             detailPath,
