@@ -21,6 +21,7 @@ MonoBehaviour:
   fireRate: 8
   magazineSize: 35
   reloadTime: 2.5
+  projectileRange: 20
   spreadGrowthDuration: 3
   penetrationCount: 0
   pelletCount: 1

@@ -7,6 +7,7 @@ public class Bullet : MonoBehaviour
     public float speed = 20f;
     public float damage = 10f;
     public float lifeTime = 3f;
+    public float maxRange = 60f;
     public int penetrationCount;
 
     private Rigidbody rb;
@@ -25,7 +26,8 @@ public class Bullet : MonoBehaviour
     private void Start()
     {
         rb.linearVelocity = transform.forward * speed;
-        Destroy(gameObject, lifeTime);
+        float rangeLifetime = speed > 0f ? Mathf.Max(0f, maxRange) / speed : lifeTime;
+        Destroy(gameObject, Mathf.Min(Mathf.Max(0f, lifeTime), rangeLifetime));
     }
 
     private void OnTriggerEnter(Collider other)

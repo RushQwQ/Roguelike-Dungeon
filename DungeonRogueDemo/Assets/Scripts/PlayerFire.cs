@@ -174,6 +174,7 @@ public class PlayerFire : MonoBehaviour
             if (bullet != null)
             {
                 bullet.damage = damage;
+                bullet.maxRange = currentWeapon != null ? currentWeapon.projectileRange : 60f;
                 int weaponPenetration = currentWeapon != null
                     ? Mathf.Max(0, currentWeapon.penetrationCount)
                     : 0;

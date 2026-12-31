@@ -38,6 +38,9 @@ public class WeaponData : ScriptableObject
 
     public float reloadTime = 1.5f;
 
+    [Tooltip("Projectile range in Unity world units.")]
+    [Min(0f)] public float projectileRange = 60f;
+
     public int pelletCount = 1;
 
     public float spreadAngle = 0f;
