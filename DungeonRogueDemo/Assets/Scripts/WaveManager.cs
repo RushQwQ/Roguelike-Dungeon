@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using UnityEngine;
+using TMPro;
 
 public class WaveManager : MonoBehaviour
 {
@@ -36,6 +37,7 @@ public class WaveManager : MonoBehaviour
     private string runId;
     private string metricsPath;
     private bool deathRecorded;
+    private TextMeshProUGUI waveLabel;
 
     public static float GetEnemyHealthMultiplier(int wave, float growthPerWave)
     {
@@ -49,8 +51,33 @@ public class WaveManager : MonoBehaviour
 
     private void Start()
     {
+        PlayerHealthUI healthUI = FindFirstObjectByType<PlayerHealthUI>();
+        Canvas hud = healthUI != null ? healthUI.GetComponent<Canvas>() : null;
+        if (hud != null)
+        {
+            GameObject labelObject = new GameObject("Wave Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            RectTransform rect = labelObject.GetComponent<RectTransform>();
+            rect.SetParent(hud.transform, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.anchoredPosition = new Vector2(0f, -24f);
+            rect.sizeDelta = new Vector2(300f, 48f);
+            waveLabel = labelObject.GetComponent<TextMeshProUGUI>();
+            if (healthUI.healthText != null) waveLabel.font = healthUI.healthText.font;
+            waveLabel.fontSize = 30f;
+            waveLabel.alignment = TextAlignmentOptions.Center;
+            waveLabel.color = Color.white;
+            waveLabel.raycastTarget = false;
+            waveLabel.text = "第 " + currentWave + " 波";
+        }
         if (playerHealth == null && enemySpawner != null && enemySpawner.player != null)
             playerHealth = enemySpawner.player.GetComponent<PlayerHealth>();
+    }
+
+    private void Update()
+    {
+        if (waveLabel != null)
+            waveLabel.text = "第 " + currentWave + " 波";
     }
 
     public void StartWave()

@@ -25,6 +25,11 @@ public class EnemySpawner : MonoBehaviour
 
     [Min(1)]
     public int maxAliveAtOnce = 12;
+    [Min(0)] public int lateExtraAliveCap = 4;
+    [Min(1)] public int wavesPerExtraAlive = 3;
+    [Min(1)] public int unchangedThroughWave = 10;
+    [Min(0f)] public float eliteWallClearance = 0.8f;
+    private int currentAliveLimit;
 
     public int PlannedEliteCount { get; private set; }
     public float SpawnedHealthTotal { get; private set; }
@@ -71,6 +76,9 @@ public class EnemySpawner : MonoBehaviour
 
     public void ConfigureEliteSpawnForWave(int wave, float healthMultiplier)
     {
+        int extra = Mathf.Max(0, wave - unchangedThroughWave);
+        currentAliveLimit = Mathf.Max(1, maxAliveAtOnce) +
+            Mathf.Min(lateExtraAliveCap, extra / Mathf.Max(1, wavesPerExtraAlive));
         waveHealthMultiplier = Mathf.Max(0f, healthMultiplier);
         PlannedEliteCount = 0;
         spawnedEliteCount = 0;
@@ -227,7 +235,7 @@ public class EnemySpawner : MonoBehaviour
                    spawnedEnemies.Count < targetCount &&
                    availablePositions.Count > 0)
             {
-                while (GetAliveSpawnedEnemyCount() >= Mathf.Max(1, maxAliveAtOnce))
+                while (GetAliveSpawnedEnemyCount() >= Mathf.Max(1, currentAliveLimit > 0 ? currentAliveLimit : maxAliveAtOnce))
                     yield return null;
 
                 if (TrySpawnOne())
@@ -301,6 +309,14 @@ public class EnemySpawner : MonoBehaviour
         spawnPosition.y = groundY - selectedBottomOffset;
 
         if (!IsSpawnPositionSafe(spawnPosition, groundY, selectedPrefab))
+            return false;
+
+        // 为精英保留额外的墙边空间，避免生成在墙角。
+        if (spawnElite && Physics.CheckCapsule(
+            new Vector3(spawnPosition.x, groundY + 1.05f, spawnPosition.z),
+            new Vector3(spawnPosition.x, groundY + 1.4f, spawnPosition.z),
+            Mathf.Min(1f, Mathf.Max(0.05f, eliteWallClearance)),
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             return false;
 
         if (spawnElite)
